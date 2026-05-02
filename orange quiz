@@ -9,87 +9,56 @@
     <style>
         body { 
             font-family: 'Kanit', sans-serif; 
-            /* พื้นหลังสีชมพูอ่อนแบบมินิมอล */
             background-color: #fff1f2; 
             background-image: radial-gradient(#fda4af 0.5px, transparent 0.5px);
             background-size: 30px 30px;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-            padding: 20px 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            margin: 0; padding: 20px 0;
         }
-        .quiz-card {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.85);
-            border: 2px solid #fecdd3;
-        }
+        .quiz-card { backdrop-filter: blur(10px); background-color: rgba(255, 255, 255, 0.85); border: 2px solid #fecdd3; }
         .fade-in { animation: fadeIn 0.6s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .orange-btn {
-            background-color: #fb923c;
-            transition: all 0.3s ease;
-        }
-        .orange-btn:hover {
-            background-color: #f97316;
-            transform: scale(1.02);
-        }
-        .counter-box {
-            margin-top: 3rem;
-            padding: 1rem;
-            border-radius: 1.5rem;
-            background: white;
-            box-shadow: 0 4px 15px rgba(253, 164, 175, 0.3);
-        }
+        .orange-btn { background-color: #fb923c; transition: all 0.3s ease; }
+        .orange-btn:hover { background-color: #f97316; transform: scale(1.02); }
+        .counter-box { margin-top: 3rem; padding: 1rem; border-radius: 1.5rem; background: white; box-shadow: 0 4px 15px rgba(253, 164, 175, 0.3); }
     </style>
 </head>
 <body>
 
     <div id="quiz-container" class="max-w-md w-full quiz-card rounded-[2.5rem] shadow-2xl p-8 md:p-10 fade-in mx-4">
-        
-        <!-- หน้าเริ่มต้น (Start Screen) -->
+        <!-- หน้าแรก -->
         <div id="start-screen" class="text-center">
             <div class="text-6xl mb-6">🍊</div>
             <h1 class="text-2xl font-medium text-rose-800 mb-4">คุณเหมาะกับงานแบบไหน?</h1>
-            <p class="text-rose-400 mb-8 text-sm">ค้นหาตัวตนของคุณผ่านคำถาม 6 ข้อ<br>ในสไตล์ส้มมินิมอล ✨</p>
-            <button onclick="startQuiz()" class="w-full orange-btn text-white px-8 py-4 rounded-2xl shadow-lg font-light">เริ่มหาคำตอบกันเลย</button>
+            <p class="text-rose-400 mb-8 text-sm">ค้นหาตัวตนของคุณผ่านคำถาม 6 ข้อ</p>
+            <button onclick="startQuiz()" class="w-full orange-btn text-white px-8 py-4 rounded-2xl shadow-lg font-light">เริ่มกันเลย</button>
         </div>
 
-        <!-- หน้าคำถาม (Quiz Screen) -->
+        <!-- หน้าคำถาม -->
         <div id="quiz-screen" class="hidden">
             <div class="mb-8">
-                <div class="flex justify-between items-center mb-2">
-                    <span id="progress" class="text-[10px] font-medium text-rose-300 tracking-[0.2em] uppercase">Step 1/6</span>
-                </div>
-                <div class="w-full bg-rose-50 h-2 rounded-full overflow-hidden">
-                    <div id="progress-bar" class="bg-rose-400 h-full transition-all duration-700" style="width: 16.6%"></div>
-                </div>
+                <span id="progress" class="text-[10px] font-medium text-rose-300 tracking-[0.2em] uppercase">Step 1/6</span>
+                <div class="w-full bg-rose-50 h-2 rounded-full mt-2"><div id="progress-bar" class="bg-rose-400 h-full transition-all duration-700" style="width: 16.6%"></div></div>
             </div>
-            <h2 id="question-text" class="text-lg text-slate-700 mb-8 font-normal leading-relaxed">กำลังเตรียมคำถาม...</h2>
+            <h2 id="question-text" class="text-lg text-slate-700 mb-8 font-normal leading-relaxed">กำลังโหลด...</h2>
             <div id="options-container" class="space-y-3"></div>
         </div>
 
-        <!-- หน้าสรุปผล (Result Screen) -->
+        <!-- หน้าสรุปผล -->
         <div id="result-screen" class="hidden text-center fade-in">
-            <div class="mb-6">
-                <!-- รูปส้มสำหรับทุกคำตอบตามต้องการ -->
-                <div class="text-7xl mb-4">🍊</div>
-                <span class="text-[10px] tracking-[0.3em] text-rose-300 uppercase">Your Result</span>
-                <h1 id="result-title" class="text-3xl font-medium text-rose-800 mt-2 mb-4">...</h1>
-                <div class="h-1 w-10 bg-rose-300 mx-auto rounded-full mb-6"></div>
-                <p id="result-desc" class="text-slate-500 mb-10 leading-relaxed text-sm"></p>
-            </div>
-            <button onclick="location.reload()" class="text-rose-300 hover:text-rose-500 transition text-xs underline underline-offset-8 font-light">ลองเล่นใหม่อีกรอบ</button>
+            <div class="text-7xl mb-4">🍊</div>
+            <span class="text-[10px] tracking-[0.3em] text-rose-300 uppercase">Your Result</span>
+            <h1 id="result-title" class="text-3xl font-medium text-rose-800 mt-2 mb-4">...</h1>
+            <p id="result-desc" class="text-slate-500 mb-10 text-sm leading-relaxed"></p>
+            <button onclick="location.reload()" class="text-rose-300 hover:text-rose-500 transition text-xs underline">ลองใหม่อีกรอบ</button>
         </div>
     </div>
 
-    <!-- ส่วนนับคนเล่นแบบน่ารักเข้ากับธีม -->
+    <!-- ตัวนับคน -->
     <div class="counter-box fade-in">
-        <p class="text-[9px] text-rose-300 tracking-[0.2em] uppercase mb-2 text-center">Visitor Count 🍊</p>
-        <div class="flex justify-center items-center scale-90">
+        <p class="text-[9px] text-rose-300 text-center mb-2 uppercase">Visitor Count 🍊</p>
+        <div class="flex justify-center scale-90">
             <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=b10194b50212017c3cf32fa956980d6f5f2bf3ea'></script>
             <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1544041/t/2"></script>
         </div>
@@ -97,105 +66,47 @@
 
     <script>
         const questions = [
-            { q: "1. งานอดิเรกที่คุณเลือกทำบ่อยที่สุดคืออะไร?", a: [
-                { t: "แก้ปริศนา วางแผน หรืออ่านข้อมูล", type: "analyst" },
-                { t: "สร้างงานศิลปะ หรือหาไอเดียใหม่ๆ", type: "creative" },
-                { t: "นัดเจอเพื่อน หรือพูดคุยแลกเปลี่ยน", type: "social" },
-                { t: "จัดบ้าน หรือจัดการตารางเวลา", type: "organizer" }
-            ]},
-            { q: "2. หากต้องทำโปรเจกต์หนึ่ง คุณจะเป็นใครในกลุ่ม?", a: [
-                { t: "คนคอยตรวจเช็กความถูกต้อง", type: "analyst" },
-                { t: "คนคิดคอนเซปต์และดีไซน์", type: "creative" },
-                { t: "คนนำเสนอและติดต่อสื่อสาร", type: "social" },
-                { t: "คนคุมแผนงานให้เสร็จตามกำหนด", type: "organizer" }
-            ]},
-            { q: "3. สถานที่ทำงานที่ทำให้คุณมีความสุขที่สุด?", a: [
-                { t: "ห้องที่เงียบสงบ ไร้การรบกวน", type: "analyst" },
-                { t: "คาเฟ่สวยๆ หรือที่ที่คนพลุกพล่านกำลังดี", type: "creative" },
-                { t: "ออฟฟิศที่ได้เจอเพื่อนร่วมงานเยอะๆ", type: "social" },
-                { t: "ที่ทำงานที่มีระเบียบและอุปกรณ์ครบครัน", type: "organizer" }
-            ]},
-            { q: "4. เมื่อเจอปัญหาที่ไม่คาดคิด คุณจะ...", a: [
-                { t: "หยุดคิดและวิเคราะห์หาต้นเหตุอย่างรอบคอบ", type: "analyst" },
-                { t: "ลองหาวิธีการแก้ปัญหาที่แหวกแนว", type: "creative" },
-                { t: "ขอความเห็นและร่วมมือกับคนอื่น", type: "social" },
-                { t: "เปิดคู่มือหรือทำตามระบบที่มีไว้", type: "organizer" }
-            ]},
-            { q: "5. สิ่งที่ทำให้คุณรู้สึกภูมิใจในผลงานที่สุดคือ?", a: [
-                { t: "ความถูกต้องแม่นยำของงาน", type: "analyst" },
-                { t: "ความแปลกใหม่ที่ไม่เหมือนใคร", type: "creative" },
-                { t: "การที่งานนั้นช่วยสร้างรอยยิ้มให้คนอื่น", type: "social" },
-                { t: "ความสำเร็จที่ผ่านการวางแผนมาอย่างดี", type: "organizer" }
-            ]},
-            { q: "6. ถ้าต้องเลือกอ่านหนังสือสักเล่ม คุณจะหยิบเล่มไหน?", a: [
-                { t: "ความรู้ทั่วไป หรือ สารคดี", type: "analyst" },
-                { t: "นิยายภาพ หรือ การออกแบบ", type: "creative" },
-                { t: "จิตวิทยา หรือ การพัฒนาความสัมพันธ์", type: "social" },
-                { t: "การบริหารเวลา หรือ ฮาวทูจัดระเบียบชีวิต", type: "organizer" }
-            ]}
+            { q: "1. งานอดิเรกที่คุณเลือกทำบ่อยที่สุดคืออะไร?", a: [{ t: "แก้ปริศนา วางแผน", type: "analyst" }, { t: "สร้างงานศิลปะ หรือหาไอเดีย", type: "creative" }, { t: "นัดเจอเพื่อน หรือพูดคุย", type: "social" }, { t: "จัดระเบียบตารางเวลา", type: "organizer" }] },
+            { q: "2. หากต้องทำโปรเจกต์ คุณจะเป็นใครในกลุ่ม?", a: [{ t: "คนตรวจเช็กความถูกต้อง", type: "analyst" }, { t: "คนคิดคอนเซปต์และดีไซน์", type: "creative" }, { t: "คนนำเสนอและติดต่อสื่อสาร", type: "social" }, { t: "คนคุมแผนงานให้เป๊ะ", type: "organizer" }] },
+            { q: "3. สถานที่ทำงานที่ใฝ่ฝัน?", a: [{ t: "ห้องเงียบสงบ ไร้คนรบกวน", type: "analyst" }, { t: "คาเฟ่สวยๆ มีไอเดีย", type: "creative" }, { t: "ออฟฟิศที่เจอคนเยอะๆ", type: "social" }, { t: "ที่ทำงานที่มีระเบียบ", type: "organizer" }] },
+            { q: "4. เมื่อเจอปัญหาไม่คาดคิด?", a: [{ t: "หยุดคิดวิเคราะห์หาต้นเหตุ", type: "analyst" }, { t: "ลองวิธีแก้แบบแหวกแนว", type: "creative" }, { t: "ขอความเห็นเพื่อนร่วมงาน", type: "social" }, { t: "ทำตามคู่มือ/ระบบ", type: "organizer" }] },
+            { q: "5. สิ่งที่ภูมิใจในงานที่สุด?", a: [{ t: "ความถูกต้องแม่นยำ", type: "analyst" }, { t: "ความแปลกใหม่ไม่ซ้ำใคร", type: "creative" }, { t: "งานที่สร้างรอยยิ้มให้คนอื่น", type: "social" }, { t: "ความสำเร็จตามแผนที่วางไว้", type: "organizer" }] },
+            { q: "6. หนังสือเล่มที่หยิบอ่าน?", a: [{ t: "ความรู้ทั่วไป หรือ สารคดี", type: "analyst" }, { t: "นิยายภาพ หรือ การออกแบบ", type: "creative" }, { t: "จิตวิทยา หรือ ความสัมพันธ์", type: "social" }, { t: "ฮาวทูจัดระเบียบชีวิต", type: "organizer" }] }
         ];
 
         const results = {
-            analyst: { title: "Orange Analyst", desc: "คุณคือส้มสายคิด! คุณเก่งเรื่องการวิเคราะห์ข้อมูลและตรรกะ งานที่เหมาะคือ โปรแกรมเมอร์, นักวิทย์ หรือที่ปรึกษาทางธุรกิจ" },
-            creative: { title: "Orange Creative", desc: "คุณคือส้มสายอาร์ต! จินตนาการของคุณไม่มีที่สิ้นสุด งานที่เหมาะคือ ดีไซน์เนอร์, นักเขียน หรือครีเอทีฟโฆษณา" },
-            social: { title: "Orange Social", desc: "คุณคือส้มสายหวาน! คุณชอบเข้าสังคมและช่วยเหลือผู้คน งานที่เหมาะคือ งานบริการ, งานสื่อสารองค์กร หรือนักจิตวิทยา" },
-            organizer: { title: "Orange Organizer", desc: "คุณคือส้มสายเป๊ะ! คุณรักระเบียบและระบบ งานที่เหมาะคือ ผู้จัดการโครงการ, นักวางแผน หรือฝ่ายบริหารจัดการ" },
-            versatile: { title: "The Hybrid Orange", desc: "คุณคือส้มลูกผสม! คุณมีความสามารถที่หลากหลายและปรับตัวได้ทุกสถานการณ์ เหมาะกับการเป็นเจ้าของธุรกิจเองมากที่สุด" }
+            analyst: { title: "Orange Analyst", desc: "คุณคือส้มสายคิด! คุณเก่งเรื่องการวิเคราะห์ข้อมูลและตรรกะ เหมาะกับงานโปรแกรมเมอร์ หรือที่ปรึกษา" },
+            creative: { title: "Orange Creative", desc: "คุณคือส้มสายอาร์ต! จินตนาการของคุณไม่มีที่สิ้นสุด เหมาะกับดีไซน์เนอร์ หรือครีเอทีฟ" },
+            social: { title: "Orange Social", desc: "คุณคือส้มสายหวาน! คุณชอบเข้าสังคมและช่วยเหลือผู้คน เหมาะกับงานบริการ หรือประชาสัมพันธ์" },
+            organizer: { title: "Orange Organizer", desc: "คุณคือส้มสายเป๊ะ! คุณรักระเบียบและระบบ เหมาะกับผู้จัดการโครงการ หรือนักวางแผน" },
+            versatile: { title: "The Hybrid Orange", desc: "คุณคือส้มลูกผสม! คุณเก่งรอบด้านและปรับตัวได้เก่งมาก เหมาะกับการเป็นเจ้าของธุรกิจ" }
         };
 
-        let currentStep = 0;
-        let scores = { analyst: 0, creative: 0, social: 0, organizer: 0 };
-
-        function startQuiz() {
-            document.getElementById('start-screen').classList.add('hidden');
-            document.getElementById('quiz-screen').classList.remove('hidden');
-            showQuestion();
-        }
-
+        let currentStep = 0; let scores = { analyst: 0, creative: 0, social: 0, organizer: 0 };
+        function startQuiz() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('quiz-screen').classList.remove('hidden'); showQuestion(); }
         function showQuestion() {
             const q = questions[currentStep];
             document.getElementById('question-text').innerText = q.q;
             document.getElementById('progress').innerText = `Step ${currentStep + 1}/6`;
             document.getElementById('progress-bar').style.width = `${((currentStep + 1) / 6) * 100}%`;
-            
             const container = document.getElementById('options-container');
             container.innerHTML = '';
             q.a.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "w-full text-left p-4 border border-rose-100 rounded-2xl hover:border-orange-400 hover:bg-orange-50 transition-all duration-300 text-rose-800 text-sm font-light active:scale-[0.98]";
-                btn.innerText = opt.t;
-                btn.onclick = () => nextStep(opt.type);
+                btn.className = "w-full text-left p-4 border border-rose-100 rounded-2xl hover:border-orange-400 hover:bg-orange-50 transition-all text-rose-800 text-sm";
+                btn.innerText = opt.t; btn.onclick = () => nextStep(opt.type);
                 container.appendChild(btn);
             });
         }
-
         function nextStep(type) {
-            scores[type]++;
-            currentStep++;
-            if (currentStep < questions.length) {
-                showQuestion();
-            } else {
-                showResult();
-            }
+            scores[type]++; currentStep++;
+            if (currentStep < questions.length) { showQuestion(); } else { showResult(); }
         }
-
         function showResult() {
-            document.getElementById('quiz-screen').classList.add('hidden');
-            document.getElementById('result-screen').classList.remove('hidden');
-            
-            let maxScore = 0;
-            let resultType = '';
-            
-            for (const key in scores) {
-                if (scores[key] > maxScore) {
-                    maxScore = scores[key];
-                    resultType = key;
-                }
-            }
-
-            const countMax = Object.values(scores).filter(v => v === maxScore).length;
-            if (countMax > 1) resultType = 'versatile';
-
+            document.getElementById('quiz-screen').classList.add('hidden'); document.getElementById('result-screen').classList.remove('hidden');
+            let maxScore = Math.max(...Object.values(scores));
+            let winners = Object.keys(scores).filter(k => scores[k] === maxScore);
+            let resultType = winners.length > 1 ? 'versatile' : winners[0];
             document.getElementById('result-title').innerText = results[resultType].title;
             document.getElementById('result-desc').innerText = results[resultType].desc;
         }
